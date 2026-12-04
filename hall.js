@@ -550,22 +550,18 @@ function makeDoors() {
 
     doorXs.forEach(dx => {
         const du = new THREE.Group();
-        // 石套
-        const stone = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.4, doorH + 0.4, 0.4), stoneMat);
+        // 石套（矩形门洞外框）
+        const stone = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.5, doorH + 0.6, 0.4), stoneMat);
         stone.position.set(0, doorH/2, 0); du.add(stone);
-        // 门框
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.12, doorH + 0.08, 0.3), frameMat);
+        // 门框（竖向门套）
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.12, doorH + 0.1, 0.3), frameMat);
         frame.position.set(0, doorH/2, -0.02); du.add(frame);
-        // 门扇
+        // 水平门楣（矩形门洞的平顶，符合实际非拱形）
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.5, 0.28, 0.42), frameMat);
+        lintel.position.set(0, doorH + 0.14, -0.02); du.add(lintel);
+        // 门扇（深色矩形窄高门扇）
         const door = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, doorH - 0.08, 0.24), doorMat);
         door.position.set(0, doorH/2, -0.22); door.castShadow = true; du.add(door);
-        // 半圆拱顶装饰
-        const arch = new THREE.Mesh(
-            new THREE.TorusGeometry((doorW - 0.08) / 2, 0.08, 10, 20, Math.PI),
-            frameMat
-        );
-        arch.position.set(0, doorH, -0.02);
-        du.add(arch);
         // 把手
         const hMat = new THREE.MeshStandardMaterial({ color: 0xd8b878, roughness: 0.2, metalness: 0.95 });
         [-0.3, 0.3].forEach(hx => {

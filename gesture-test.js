@@ -75,7 +75,14 @@ btnEnter.addEventListener('click', () => {
 
 /* ---------- 稳定手势触发 ---------- */
 function handleFiredGesture(g) {
-    if (!started || completed) return;
+    if (!started) return;
+
+    // 全部手势完成 → 张开手掌进入礼堂（按钮保留作为鼠标备用）
+    if (completed) {
+        if (g === 'open_palm') window.location.href = 'hall.html';
+        return;
+    }
+
     if (currentStep >= STEP_KEYS.length) return;
 
     if (g === STEP_KEYS[currentStep]) {
@@ -88,7 +95,7 @@ function handleFiredGesture(g) {
         if (currentStep >= STEP_KEYS.length) {
             completed = true;
             btnEnter.disabled = false;
-            statusInd.textContent = '🎉 全部手势完成，可以进入礼堂';
+            statusInd.textContent = '🎉 全部完成！张开手掌进入礼堂（或点击按钮）';
             btnEnter.classList.add('ready');
         } else {
             highlightStep(currentStep);
