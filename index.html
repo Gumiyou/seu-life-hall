@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEU Life Hall · 东南大学沉浸式校园生活指南</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- 背景粒子 / 星空层 -->
+    <div class="bg-layer">
+        <div class="grid-bg"></div>
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <!-- 顶部角标 -->
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            <span class="logo-text">SEU · LIFE · HALL</span>
+        </div>
+        <div class="top-info">
+            <span class="info-pill">v0.1 · Phase 1</span>
+            <span class="info-pill">© Southeast University</span>
+        </div>
+    </header>
+
+    <!-- 主体 -->
+    <main class="container">
+        <!-- 标题区 -->
+        <section class="hero">
+            <div class="eyebrow">
+                <span class="line"></span>
+                <span>IMMERSIVE CAMPUS EXPERIENCE</span>
+                <span class="line"></span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-main">SEU LIFE HALL</span>
+                <span class="title-glow">SEU LIFE HALL</span>
+            </h1>
+            <h2 class="hero-subtitle">东南大学沉浸式校园生活指南</h2>
+            <p class="hero-desc">
+                探索校园生活，开启你的数字校园之旅。
+            </p>
+        </section>
+
+        <!-- 手势教学区 -->
+        <section class="gesture-section">
+            <div class="section-header">
+                <h3 class="section-title">
+                    <span class="num">01</span>
+                    <span>手势教学</span>
+                </h3>
+                <p class="section-tip">请先熟悉以下四种手势，它们将帮助你在虚拟礼堂中自由探索。</p>
+            </div>
+
+            <div class="gesture-cards">
+                <!-- 卡片 1 -->
+                <article class="gesture-card">
+                    <div class="card-icon">
+                        <!-- 张开手掌 SVG -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 55 V25 a6 6 0 1 1 12 0 V50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M44 50 V18 a6 6 0 1 1 12 0 V50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M58 50 V22 a6 6 0 1 1 12 0 V52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M72 52 V32 a6 6 0 1 1 12 0 V60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M30 55 C 20 58 18 72 26 82 C 34 92 60 92 72 86 C 86 79 86 62 78 58" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-num">01</div>
+                    <h4 class="card-title">张开手掌</h4>
+                    <p class="card-desc">进入礼堂外观与内部场景的导航操作。</p>
+                </article>
+
+                <!-- 卡片 2 -->
+                <article class="gesture-card">
+                    <div class="card-icon">
+                        <!-- 食指指向 SVG -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44 18 a6 6 0 1 1 12 0 V56" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M56 56 V60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M68 58 V32 a5 5 0 1 1 10 0 V62" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M34 60 a5 5 0 1 1 10 0 V58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M28 62 C 18 66 18 82 28 90 C 38 98 62 96 74 90 C 86 84 86 68 78 64" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M44 56 C 44 54 46 52 48 52 C 50 52 52 54 52 56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-num">02</div>
+                    <h4 class="card-title">食指指向</h4>
+                    <p class="card-desc">控制屏幕选择光标，高亮可交互元素。</p>
+                </article>
+
+                <!-- 卡片 3 -->
+                <article class="gesture-card">
+                    <div class="card-icon">
+                        <!-- 捏合 SVG -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 拇指 -->
+                            <path d="M30 70 C 22 60 28 45 42 40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 食指 -->
+                            <path d="M58 20 C 55 35 52 50 50 58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 捏合点 -->
+                            <circle cx="46" cy="58" r="5" fill="currentColor" opacity="0.9"/>
+                            <!-- 其余手指 -->
+                            <path d="M62 40 a5 5 0 1 1 10 0 V58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M75 48 a5 5 0 1 1 10 0 V62" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 手掌轮廓 -->
+                            <path d="M30 70 C 22 78 24 92 40 94 C 56 96 78 90 84 78 C 88 70 86 62 80 60" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-num">03</div>
+                    <h4 class="card-title">食指与拇指捏合</h4>
+                    <p class="card-desc">确认当前选中的信息模块，进入详细内容。</p>
+                </article>
+
+                <!-- 卡片 4 -->
+                <article class="gesture-card">
+                    <div class="card-icon">
+                        <!-- 握拳 SVG -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M28 62 C 18 66 18 82 28 90 C 38 98 62 96 74 90 C 86 84 86 68 78 62 Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- 握拳折痕 -->
+                            <path d="M36 62 C 34 52 40 44 50 44 C 60 44 66 52 64 62" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M64 60 C 68 52 76 50 82 56" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 指节线 -->
+                            <path d="M42 56 L 60 56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M40 70 L 62 70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-num">04</div>
+                    <h4 class="card-title">握拳</h4>
+                    <p class="card-desc">退出当前信息模块，返回上一级界面。</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 操作按钮区 -->
+        <section class="action-section">
+            <div class="action-divider">
+                <span>选择你的体验方式</span>
+            </div>
+            <div class="action-buttons">
+                <button id="btn-gesture" class="btn btn-primary">
+                    <span class="btn-ring"></span>
+                    <span class="btn-content">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2 L12 6 M12 18 L12 22 M2 12 L6 12 M18 12 L22 12"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span class="btn-text">开始体验</span>
+                        <span class="btn-sub">使用摄像头 · 手势交互</span>
+                    </span>
+                    <span class="btn-arrow">→</span>
+                </button>
+
+                <button id="btn-mouse" class="btn btn-secondary">
+                    <span class="btn-content">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="3" width="12" height="18" rx="6"/>
+                            <path d="M12 7 L12 11"/>
+                        </svg>
+                        <span class="btn-text">跳过手势教学</span>
+                        <span class="btn-sub">使用鼠标体验 · 无需摄像头</span>
+                    </span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+            <p class="foot-note">
+                提示：使用手势体验需要开启摄像头权限。你的影像仅在本地处理，不会上传。
+            </p>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bottom-bar">
+        <span>SEU Life Hall · Phase 1 Welcome</span>
+        <span class="footer-divider">|</span>
+        <span>Built with ♥ for SEU students</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

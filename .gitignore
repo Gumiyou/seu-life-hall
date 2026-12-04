@@ -1,0 +1,38 @@
+# ====== OS / 编辑器 ======
+Thumbs.db
+.DS_Store
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ====== 临时/缓存 ======
+*.log
+*.tmp
+*.bak
+*.cache
+.DS_Store
+
+# ====== 依赖与构建产物（暂未用到，先保留）======
+node_modules/
+dist/
+build/
+*.min.js
+*.min.css
+
+# ====== 本地环境文件 ======
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ====== Phase 1 项目本地服务器痕迹 ======
+# （本项目纯静态，无编译产物，基本忽略即可）
