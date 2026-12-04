@@ -96,8 +96,9 @@ function init() {
     scene.add(makeSky());
     scene.add(makeGround());
 
-    // 建筑组（正面朝向 -Z）
+    // 建筑组（正面朝向 -Z，但相机在 +Z，故整体翻转 180° 让门廊/门/山花朝向相机）
     const building = new THREE.Group();
+    building.rotation.y = Math.PI;
     building.add(makeBase());
     building.add(makeMainBody());
     building.add(makeWings());
@@ -746,9 +747,9 @@ function enterHall() {
 
     const startPos = camera.position.clone();
     const startTarget = controls.target.clone();
-    // 门位于正面前方（Z 约 -9.5），推进至门口
-    const endPos = new THREE.Vector3(0, 9, 3);
-    const endTarget = new THREE.Vector3(0, 9, -9);
+    // 门位于正面前方（建筑已翻转 180°，门在 Z ≈ +9.5），推进至门口
+    const endPos = new THREE.Vector3(0, 9, 15);
+    const endTarget = new THREE.Vector3(0, 9, 9);
     const duration = 1300;
     const t0 = performance.now();
 
