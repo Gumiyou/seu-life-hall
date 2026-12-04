@@ -196,11 +196,30 @@ export class GestureController {
 /* =====================================================
    createGestureWidget —— 在场景页注入手势控制小部件
    （切换按钮 + 摄像头小窗 + 状态 + 光标）
+
+   跨页面保持摄像头：
+     · 任何页面 start() 成功后写 localStorage['seu-gesture-active'] = '1'
+     · 任何页面 stop() 后清掉 flag
+     · 页面跳转后新页面 autoStart: true 自动续开摄像头
+       （同 origin 已授权，getUserMedia 直接返回，不再弹权限框）
    ===================================================== */
+const FLAG = 'seu-gesture-active';
+
+export function isGestureActive() {
+    try { return localStorage.getItem(FLAG) === '1'; } catch { return false; }
+}
+function setFlag(on) {
+    try {
+        if (on) localStorage.setItem(FLAG, '1');
+        else localStorage.removeItem(FLAG);
+    } catch { /* 无痕模式等情况忽略 */ }
+}
+
 export function createGestureWidget(opts = {}) {
     const onGesture = opts.onGesture ?? (() => {});
     const onCursorMove = opts.onCursorMove ?? (() => {});
     const mirrored = opts.mirrored ?? true;
+    const autoStart = opts.autoStart ?? false;       // 跨页面自动续开
 
     injectWidgetStyles();
 
@@ -240,6 +259,21 @@ export function createGestureWidget(opts = {}) {
         },
     });
 
+    // 覆写 start / stop 以管理跨页面 flag
+    const _origStart = controller.start.bind(controller);
+    const _origStop = controller.stop.bind(controller);
+    controller.start = async function (el) {
+        await _origStart(el);
+        setFlag(true);
+    };
+    controller.stop = function () {
+        _origStop();
+        setFlag(false);
+        root.classList.remove('active');
+        toggle.textContent = '📷 手势控制';
+        cursorEl.classList.remove('show');
+    };
+
     toggle.addEventListener('click', async () => {
         if (!controller.running) {
             try {
@@ -247,16 +281,23 @@ export function createGestureWidget(opts = {}) {
                 root.classList.add('active');
                 toggle.textContent = '📷 关闭摄像头';
             } catch (e) {
-                statusEl.textContent = '摄像头授权失败：' + (e && e.name === 'NotAllowedError' ? '权限被拒绝' : e.message);
-                root.classList.remove('active');
+                statusEl.textContent = '摄像头授权失败：' + (e && e.name === 'NotAllowedError' ? '权限被拒绝' : (e.message || '未知错误'));
+                setFlag(false);
             }
         } else {
             controller.stop();
-            root.classList.remove('active');
-            toggle.textContent = '📷 手势控制';
-            cursorEl.classList.remove('show');
         }
     });
+
+    // 跨页面自动续开（同 origin 已授权，getUserMedia 不会再弹权限框）
+    if (autoStart) {
+        controller.start(video).then(() => {
+            root.classList.add('active');
+            toggle.textContent = '📷 关闭摄像头';
+        }).catch(() => {
+            setFlag(false);   // 失败则清掉 flag，后续不再自动续开
+        });
+    }
 
     return controller;
 }

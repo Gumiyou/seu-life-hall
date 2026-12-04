@@ -17,7 +17,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createGestureWidget } from './gesture.js';
+import { createGestureWidget, isGestureActive } from './gesture.js';
 
 /* ---------- 尺寸（m）---------- */
 const D = {
@@ -111,8 +111,10 @@ function init() {
     document.getElementById('btn-enter-hall').addEventListener('click', enterHall);
 
     // 手势控制（Phase 4）：张开手掌 -> 进入礼堂内部
+    // autoStart：如果用户在之前的页面已开启摄像头（同 origin 已授权），则自动续开，不再弹权限框
     createGestureWidget({
         onGesture: (g) => { if (g === 'open_palm') enterHall(); },
+        autoStart: isGestureActive(),
     });
 
     controls.autoRotate = true;

@@ -1,10 +1,17 @@
 /* =====================================================
    SEU Life Hall · gesture-test.js  (Phase 4)
    手势教学测试：依次完成四种手势，成功后进入礼堂
+
+   跨页面保持摄像头：
+     · 启用摄像头成功 → localStorage['seu-gesture-active'] = '1'
+     · 手动关闭       → 清 flag
+     · 跳转 hall.html 前**不 stop()**，让新页面重新 getUserMedia
+       （同 origin 已授权，不再弹权限框）
    ===================================================== */
 
 import { GestureController, GESTURES } from './gesture.js';
 
+const FLAG = 'seu-gesture-active';
 const STEP_KEYS = ['open_palm', 'pointing_up', 'pinch', 'closed_fist'];
 let currentStep = 0;
 let started = false;
@@ -33,6 +40,7 @@ btnEnable.addEventListener('click', async () => {
     statusInd.textContent = '正在加载模型…';
     try {
         await controller.start(video);
+        localStorage.setItem(FLAG, '1');          // ★ 跨页面 flag
         started = true;
         overlay.classList.add('hidden');
         btnClose.disabled = false;
@@ -45,21 +53,20 @@ btnEnable.addEventListener('click', async () => {
     }
 });
 
-/* ---------- 关闭摄像头 ---------- */
+/* ---------- 关闭摄像头（用户主动关闭 → 清 flag） ---------- */
 btnClose.addEventListener('click', () => {
     controller.stop();
+    localStorage.removeItem(FLAG);
     resetTest();
 });
 
-/* ---------- 跳过测试 ---------- */
+/* ---------- 跳过测试（保持摄像头开启，不 stop） ---------- */
 btnSkip.addEventListener('click', () => {
-    controller.stop();
     window.location.href = 'hall.html';
 });
 
-/* ---------- 进入礼堂 ---------- */
+/* ---------- 进入礼堂（保持摄像头开启，不 stop） ---------- */
 btnEnter.addEventListener('click', () => {
-    controller.stop();
     window.location.href = 'hall.html';
 });
 

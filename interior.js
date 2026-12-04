@@ -17,7 +17,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createGestureWidget } from './gesture.js';
+import { createGestureWidget, isGestureActive } from './gesture.js';
 
 /* ---------- 五个信息模块 ---------- */
 const MODULES = [
@@ -99,6 +99,8 @@ animate();
 
 function init() {
     scene = new THREE.Scene();
+    scene.background = new THREE.Color(COL.ceiling);   // 初始底色（loading-mask 消失前先看到天花板色）
+    scene.fog = null;
 
     camera = new THREE.PerspectiveCamera(
         50, window.innerWidth / window.innerHeight, 0.1, 500
@@ -111,6 +113,7 @@ function init() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(COL.ceiling, 1);            // 清屏色 = 天花板色（避免黑屏闪烁）
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -635,6 +638,7 @@ function setupGesture() {
             }
         },
         onCursorMove: (pos) => updateHover(pos),
+        autoStart: isGestureActive(),   // 跨页面续开摄像头
     });
 }
 
