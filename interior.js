@@ -103,7 +103,7 @@ animate();
 
 function init() {
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(COL.ceiling);   // 初始底色（loading-mask 消失前先看到天花板色）
+    scene.background = new THREE.Color(0x0a1630);   // 初始底色（loading-mask 消失前先看到深蓝，非纯黑）
     scene.fog = null;
 
     camera = new THREE.PerspectiveCamera(
@@ -117,7 +117,7 @@ function init() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(COL.ceiling, 1);            // 清屏色 = 天花板色（避免黑屏闪烁）
+    renderer.setClearColor(0x0a1630, 1);              // 清屏色 = 深蓝（避免黑屏闪烁）
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -133,6 +133,7 @@ function init() {
     controls.target.set(...OVERVIEW.lookAt);
 
     // 场景构建
+    scene.add(makeBackground());   // 渐变天空背景（去墙后不再黑屏）
     scene.add(buildRoom());
     scene.add(buildStage());
     scene.add(buildSeats());
@@ -166,7 +167,30 @@ function init() {
 }
 
 /* =====================================================
-   房间：地面 / 墙 / 天花板
+   渐变天空背景（去墙后给礼堂内部一个开阔的星空感背景）
+   ===================================================== */
+function makeBackground() {
+    const cvs = document.createElement('canvas');
+    cvs.width = 2; cvs.height = 1024;
+    const ctx = cvs.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 1024);
+    grad.addColorStop(0, '#081022');
+    grad.addColorStop(0.5, '#12264a');
+    grad.addColorStop(1, '#0a1630');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 2, 1024);
+    const tex = new THREE.CanvasTexture(cvs);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const sky = new THREE.Mesh(
+        new THREE.SphereGeometry(220, 32, 16),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, depthWrite: false })
+    );
+    sky.renderOrder = -2;
+    return sky;
+}
+
+/* =====================================================
+   房间：地面（墙壁/天花板已移除，开放舞台式布局）
    ===================================================== */
 function buildRoom() {
     const g = new THREE.Group();
@@ -185,40 +209,7 @@ function buildRoom() {
     grid.position.y = 0.02;
     g.add(grid);
 
-    // 四周墙面
-    const wallMat = new THREE.MeshStandardMaterial({ color: COL.wall, roughness: 0.6, metalness: 0.2 });
-    const wallH = 14;
-    // 后墙（相机背后，Z 正）
-    const back = new THREE.Mesh(new THREE.BoxGeometry(40, wallH, 0.5), wallMat);
-    back.position.set(0, wallH / 2, 20); back.receiveShadow = true; g.add(back);
-    // 左墙
-    const left = new THREE.Mesh(new THREE.BoxGeometry(0.5, wallH, 40), wallMat);
-    left.position.set(-20, wallH / 2, 0); left.receiveShadow = true; g.add(left);
-    // 右墙
-    const right = new THREE.Mesh(new THREE.BoxGeometry(0.5, wallH, 40), wallMat);
-    right.position.set(20, wallH / 2, 0); right.receiveShadow = true; g.add(right);
-
-    // 天花板
-    const ceiling = new THREE.Mesh(
-        new THREE.PlaneGeometry(40, 40),
-        new THREE.MeshStandardMaterial({ color: COL.ceiling, roughness: 0.7 })
-    );
-    ceiling.rotation.x = Math.PI / 2;
-    ceiling.position.y = wallH;
-    g.add(ceiling);
-
-    // 墙面装饰板（科技蓝竖条）
-    const panelMat = new THREE.MeshStandardMaterial({
-        color: COL.wallPanel, roughness: 0.5, metalness: 0.4, emissive: 0x0a1a3a, emissiveIntensity: 0.5,
-    });
-    [-20, 20].forEach(wx => {
-        for (let i = 0; i < 8; i++) {
-            const panel = new THREE.Mesh(new THREE.BoxGeometry(0.2, 8, 1.4), panelMat);
-            panel.position.set(wx + (wx < 0 ? 0.11 : -0.11), 6, -16 + i * 4.5);
-            g.add(panel);
-        }
-    });
-
+    // 墙壁 / 天花板已移除 —— 开放舞台式布局，避免包围式深色墙体造成黑屏
     return g;
 }
 

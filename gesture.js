@@ -12,10 +12,11 @@
    隐私：视频仅本地处理，不上传、不保存
    ===================================================== */
 
-import { HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+import { HandLandmarker, FilesetResolver } from "./vendor/vision_bundle.mjs";
 
-const WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
-const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+// 全部本地化：WASM + 模型都从本服务器加载，避免 CDN/Google 存储在国内缓慢导致摄像头开启慢
+const WASM_URL = "./vendor/wasm";
+const MODEL_URL = "./vendor/hand_landmarker.task";
 
 /* ---------- 手势元数据 ---------- */
 export const GESTURES = {
