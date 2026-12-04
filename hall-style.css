@@ -1,0 +1,241 @@
+/* =====================================================
+   SEU Life Hall · hall-style.css
+   大礼堂外观 3D 场景
+   ===================================================== */
+
+:root {
+    --bg-deep:        #030a1a;
+    --accent-gold:    #e6c06a;
+    --accent-gold-2:  #f7df9a;
+    --accent-gold-dim: rgba(230, 192, 106, 0.35);
+    --text-white:     #f4f6fb;
+    --text-soft:      #b7c2d9;
+    --text-dim:       #6e7b99;
+    --card-bg:        rgba(10, 26, 64, 0.72);
+    --card-border:    rgba(230, 192, 106, 0.25);
+    --font-mono:      "JetBrains Mono", "Consolas", monospace;
+    --font-sans:      "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    z-index: 0;
+}
+
+/* ---------- 顶部栏 ---------- */
+.top-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(180deg, rgba(3,10,26,0.78) 0%, rgba(3,10,26,0) 100%);
+    pointer-events: none;
+}
+.top-bar .logo, .top-bar .nav-links { pointer-events: auto; }
+
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 12px var(--accent-gold);
+}
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: 13px; letter-spacing: 3px;
+    color: var(--accent-gold);
+}
+
+.nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-link {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 2px;
+    color: var(--accent-gold);
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 999px;
+    transition: background 0.3s;
+}
+.nav-link:hover { background: rgba(230, 192, 106, 0.15); }
+.nav-pill {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-dim);
+}
+
+/* ---------- 中央提示 banner ---------- */
+.hint-banner {
+    position: fixed; top: 38%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: flex; align-items: center; gap: 18px;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    animation: floatHint 4.5s ease-in-out infinite alternate;
+}
+@keyframes floatHint {
+    from { transform: translate(-50%, -50%) translateY(-4px); }
+    to   { transform: translate(-50%, -50%) translateY(4px); }
+}
+.hint-icon { font-size: 26px; animation: waveIcon 2.8s ease-in-out infinite; }
+@keyframes waveIcon {
+    0%, 100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(10deg); }
+}
+.hint-title { font-size: 17px; font-weight: 600; letter-spacing: 2px; color: var(--text-white); margin-bottom: 3px; }
+.hint-sub   { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+
+/* ---------- 底部进入按钮区 ---------- */
+.enter-zone {
+    position: fixed; bottom: 42px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.enter-label {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--text-dim);
+}
+.label-num {
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold-dim);
+    padding: 2px 8px; border-radius: 4px;
+}
+
+.btn-enter {
+    position: relative;
+    border: none; outline: none; cursor: pointer;
+    padding: 20px 44px; border-radius: 50px;
+    background: linear-gradient(135deg, #1a3a7a 0%, #2754a8 60%, #3b6fcf 100%);
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    font-size: 17px; font-weight: 600; letter-spacing: 3px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 6px 30px rgba(30, 80, 180, 0.55), 0 0 28px rgba(230, 192, 106, 0.18);
+    border: 1px solid rgba(230, 192, 106, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+.btn-enter:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(30, 80, 180, 0.7), 0 0 40px rgba(230, 192, 106, 0.35);
+}
+.btn-enter:hover .btn-arrow { transform: translateX(6px); }
+.btn-enter:hover .btn-ring  { opacity: 0.85; transform: scale(1.07); }
+.btn-enter:active { transform: translateY(-1px); }
+
+.btn-ring {
+    position: absolute; inset: -2px;
+    border-radius: 50px;
+    border: 2px solid var(--accent-gold);
+    opacity: 0.35;
+    animation: ringPulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+@keyframes ringPulse {
+    0%   { opacity: 0.55; transform: scale(1); }
+    80%  { opacity: 0;    transform: scale(1.10); }
+    100% { opacity: 0;    transform: scale(1.10); }
+}
+.btn-arrow { font-size: 20px; font-weight: 300; transition: transform 0.3s ease; }
+
+/* ---------- 左下角操作提示 ---------- */
+.controls-tip {
+    position: fixed; left: 28px; bottom: 28px;
+    z-index: 8;
+    padding: 14px 18px;
+    background: rgba(3, 10, 26, 0.72);
+    border: 1px solid rgba(230, 192, 106, 0.14);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--text-dim); line-height: 1.9;
+}
+.tip-row { display: flex; gap: 12px; }
+.tip-key { color: var(--accent-gold); min-width: 88px; }
+
+/* ---------- 右侧信息卡 ---------- */
+.info-card {
+    position: fixed; top: 80px; right: 28px;
+    z-index: 8;
+    width: 220px;
+    padding: 18px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+}
+.info-title {
+    font-size: 16px; font-weight: 600; letter-spacing: 1px;
+    color: var(--text-white);
+    margin-bottom: 4px;
+}
+.info-sub {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 1.5px;
+    color: var(--accent-gold);
+    margin-bottom: 14px;
+}
+.info-specs { display: flex; flex-direction: column; gap: 6px; }
+.spec {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+.spec .k { color: var(--text-dim); }
+.spec .v { color: var(--text-soft); }
+
+/* ---------- 加载遮罩 ---------- */
+#loading-mask {
+    position: fixed; inset: 0;
+    z-index: 100;
+    background: radial-gradient(ellipse at center, #050f28 0%, #020816 100%);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loading-mask.hidden { opacity: 0; visibility: hidden; }
+
+.loader { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.loader-ring {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(230, 192, 106, 0.2);
+    border-top-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 3px;
+    color: var(--accent-gold);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+    .top-bar { padding: 16px 20px; }
+    .hint-banner { padding: 12px 18px; gap: 10px; }
+    .hint-title { font-size: 14px; }
+    .btn-enter { padding: 16px 32px; font-size: 15px; }
+    .controls-tip { display: none; }
+    .info-card { display: none; }
+}
+
+/* 页面淡出过渡 */
+.page-fade-out { animation: fadeOut 0.4s forwards; }
+@keyframes fadeOut { to { opacity: 0; } }

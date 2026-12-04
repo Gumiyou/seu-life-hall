@@ -2,34 +2,89 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8" />
-    <title>SEU Life Hall · 礼堂体验</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEU Life Hall · 大礼堂外观</title>
+
+    <!-- importmap: Three.js r160 CDN + OrbitControls -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="hall-style.css" />
 </head>
 <body>
-    <div class="bg-layer">
-        <div class="grid-bg"></div>
-        <div class="stars"></div>
+    <!-- 3D 渲染画布 -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- 顶部标题栏 -->
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            <span class="logo-text">SEU · LIFE · HALL</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">← 返回</a>
+            <span class="nav-pill">Phase 2 · 大礼堂外观（1:1 复刻）</span>
+        </div>
+    </header>
+
+    <!-- 场景中提示 -->
+    <div class="hint-banner">
+        <div class="hint-icon">✋</div>
+        <div class="hint-text">
+            <div class="hint-title">张开手掌，进入礼堂</div>
+            <div class="hint-sub">或点击下方按钮 / 使用鼠标旋转查看</div>
+        </div>
     </div>
 
-    <main class="container">
-        <section class="hero">
-            <div class="eyebrow">
-                <span class="line"></span>
-                <span>HALL EXPERIENCE · MOUSE MODE</span>
-                <span class="line"></span>
-            </div>
-            <h1 class="hero-title">
-                <span class="title-main">礼堂体验</span>
-                <span class="title-glow">礼堂体验</span>
-            </h1>
-            <p class="hero-desc">
-                此页面将在 Phase 2 接入 Three.js · 构建 3D 礼堂场景。
-            </p>
-            <p style="margin-top:28px;">
-                <a href="index.html" style="color:var(--accent-gold);">← 返回欢迎页</a>
-            </p>
-        </section>
-    </main>
-    <script src="script.js"></script>
+    <!-- 进入按钮 -->
+    <div class="enter-zone">
+        <div class="enter-label">
+            <span class="label-num">01</span>
+            <span class="label-text">大礼堂外观已加载</span>
+        </div>
+        <button id="btn-enter-hall" class="btn-enter">
+            <span class="btn-ring"></span>
+            <span class="btn-main">进入礼堂</span>
+            <span class="btn-arrow">→</span>
+        </button>
+    </div>
+
+    <!-- 左下角操作提示 -->
+    <div class="controls-tip">
+        <div class="tip-row"><span class="tip-key">左键拖动</span><span class="tip-desc">旋转视角</span></div>
+        <div class="tip-row"><span class="tip-key">滚轮</span><span class="tip-desc">缩放</span></div>
+        <div class="tip-row"><span class="tip-key">右键拖动</span><span class="tip-desc">平移</span></div>
+    </div>
+
+    <!-- 右侧信息卡 -->
+    <div class="info-card">
+        <div class="info-title">国立中央大学大礼堂</div>
+        <div class="info-sub">Palmer &amp; Turner · 1931</div>
+        <div class="info-specs">
+            <div class="spec"><span class="k">檐高</span><span class="v">16.7 m</span></div>
+            <div class="spec"><span class="k">总高</span><span class="v">31.2 m</span></div>
+            <div class="spec"><span class="k">平面</span><span class="v">正八边形</span></div>
+            <div class="spec"><span class="k">柱式</span><span class="v">爱奥尼柱 × 4</span></div>
+            <div class="spec"><span class="k">穹顶</span><span class="v">青铜绿色</span></div>
+            <div class="spec"><span class="k">风格</span><span class="v">欧洲文艺复兴</span></div>
+        </div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div id="loading-mask">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">加载大礼堂场景…</div>
+        </div>
+    </div>
+
+    <!-- Three.js 场景脚本 -->
+    <script type="module" src="hall.js"></script>
 </body>
 </html>
