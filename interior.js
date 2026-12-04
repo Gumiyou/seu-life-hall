@@ -66,10 +66,10 @@ const MODULES = [
     },
 ];
 
-/* 全局视角（礼堂全貌） */
+/* 全局视角（礼堂全貌）—— 稍远稍高让五个模块都在视野边界内 */
 const OVERVIEW = {
-    camPos: [0, 9.5, 21],
-    lookAt: [0, 4, -6],
+    camPos: [0, 15, 34],
+    lookAt: [0, 3, -3],
 };
 
 /* ---------- 颜色 ---------- */
@@ -388,12 +388,12 @@ function makeModulePod(m, idx) {
 
     g.position.set(...m.pos);
 
-    // 注册可点击（用柱体 + 底座作为命中体）
+    // 注册可点击（加粗命中体，给鼠标点击更多容错）
     const hit = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.7, 1.7, 5, 12),
+        new THREE.CylinderGeometry(2.5, 2.5, 6.5, 16),
         new THREE.MeshBasicMaterial({ visible: false })
     );
-    hit.position.y = 2.6;
+    hit.position.y = 2.8;
     g.add(hit);
     hit.userData.moduleIndex = idx;
     clickables.push(hit);
