@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SEU Life Hall · 大礼堂外观</title>
 
-    <!-- importmap: Three.js r160 CDN + OrbitControls -->
+    <!-- importmap: Three.js r160 本地化（vendor/，避免 CDN 慢） -->
     <script type="importmap">
     {
         "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            "three": "./vendor/three.module.js",
+            "three/addons/": "./vendor/addons/"
         }
     }
     </script>
