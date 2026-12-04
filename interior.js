@@ -17,6 +17,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createGestureWidget } from './gesture.js';
 
 /* ---------- 五个信息模块 ---------- */
 const MODULES = [
@@ -88,7 +89,9 @@ const COL = {
 let scene, camera, renderer, controls;
 let raycaster, pointerDown = null;
 const clickables = [];      // 可点击的模块 mesh
+const modulePods = [];      // 模块组引用（用于高亮）
 let activeModule = null;    // 当前激活的模块 index
+let hoveredModule = null;   // 手势光标悬停的模块 index
 let camAnimId = null;       // 镜头动画帧 id
 
 init();
@@ -136,6 +139,9 @@ function init() {
 
     // UI
     setupUI();
+
+    // 手势控制（Phase 4）
+    setupGesture();
 
     window.addEventListener('resize', onResize);
 
@@ -302,6 +308,7 @@ function buildModules() {
     MODULES.forEach((m, idx) => {
         const pod = makeModulePod(m, idx);
         g.add(pod);
+        modulePods[idx] = pod;
     });
 
     return g;
@@ -607,6 +614,46 @@ function setupUI() {
     if (backHall) {
         backHall.addEventListener('click', returnToOverview);
     }
+}
+
+/* ---------- 手势控制（Phase 4） ----------
+   Open Palm   张开手掌  -> 返回外观
+   Pointing Up 食指伸出  -> 光标跟随（onCursorMove 射线悬停）
+   Pinch       捏合     -> 确认选择悬停模块
+   Closed Fist 握拳     -> 退出模块 / 返回内部全貌
+   ===================================================== */
+function setupGesture() {
+    createGestureWidget({
+        onGesture: (g) => {
+            if (g === 'open_palm') {
+                document.body.classList.add('page-fade-out');
+                setTimeout(() => window.location.href = 'hall.html', 380);
+            } else if (g === 'closed_fist') {
+                if (activeModule !== null) returnToOverview();
+            } else if (g === 'pinch') {
+                if (hoveredModule !== null) openModule(hoveredModule);
+            }
+        },
+        onCursorMove: (pos) => updateHover(pos),
+    });
+}
+
+function updateHover(pos) {
+    const ndc = new THREE.Vector2(pos.x * 2 - 1, -(pos.y * 2 - 1));
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(clickables, false);
+    const idx = hits.length > 0 ? hits[0].object.userData.moduleIndex : null;
+    if (idx !== hoveredModule) {
+        hoveredModule = idx;
+        highlightHover(idx);
+    }
+}
+
+function highlightHover(idx) {
+    modulePods.forEach((pod, i) => {
+        if (!pod) return;
+        pod.scale.setScalar(i === idx ? 1.12 : 1);
+    });
 }
 
 function showInfoPanel(m) {

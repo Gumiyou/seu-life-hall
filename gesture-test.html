@@ -2,34 +2,98 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SEU Life Hall · 手势测试</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="gesture-test-style.css" />
 </head>
 <body>
-    <div class="bg-layer">
-        <div class="grid-bg"></div>
-        <div class="stars"></div>
-    </div>
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            <span class="logo-text">SEU · LIFE · HALL</span>
+        </div>
+        <div class="top-pill">Phase 4 · 手势识别（本地浏览器处理）</div>
+    </header>
 
-    <main class="container">
-        <section class="hero">
-            <div class="eyebrow">
-                <span class="line"></span>
-                <span>STEP 02 · GESTURE TEST</span>
-                <span class="line"></span>
+    <main class="layout">
+        <!-- 左：摄像头画面 -->
+        <section class="camera-panel">
+            <div class="camera-frame">
+                <video id="camera-video" autoplay playsinline muted></video>
+
+                <!-- 初始遮罩（启用按钮） -->
+                <div id="camera-overlay" class="camera-overlay">
+                    <div class="co-icon">📷</div>
+                    <div class="co-title">开启摄像头</div>
+                    <p class="co-desc">仅在你点击后请求权限 · 视频不上传、不保存</p>
+                    <button id="btn-enable" class="btn-primary">启用摄像头</button>
+                </div>
             </div>
-            <h1 class="hero-title">
-                <span class="title-main">手势测试</span>
-                <span class="title-glow">手势测试</span>
-            </h1>
-            <p class="hero-desc">
-                此页面将在 Phase 2 接入 MediaPipe · 开启摄像头进行手势识别。
-            </p>
-            <p style="margin-top:28px;">
-                <a href="index.html" style="color:var(--accent-gold);">← 返回欢迎页</a>
-            </p>
+
+            <!-- 实时识别状态 -->
+            <div class="live-status">
+                <div class="ls-row">
+                    <span class="ls-label">当前手势</span>
+                    <span id="gesture-indicator" class="ls-value">—</span>
+                </div>
+                <div class="ls-row">
+                    <span class="ls-label">识别状态</span>
+                    <span id="status-indicator" class="ls-value">摄像头未开启</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右：手势教学测试 -->
+        <section class="test-panel">
+            <h2 class="test-title">手势教学测试</h2>
+            <p class="test-sub">依次完成四种手势，识别成功显示绿色提示</p>
+
+            <div class="steps">
+                <div class="step" data-key="open_palm">
+                    <div class="step-icon">✋</div>
+                    <div class="step-info">
+                        <div class="step-name">张开手掌 <span class="step-en">Open Palm</span></div>
+                        <div class="step-usage">外观 ↔ 内部切换</div>
+                    </div>
+                    <div class="step-state">待测试</div>
+                </div>
+                <div class="step" data-key="pointing_up">
+                    <div class="step-icon">☝️</div>
+                    <div class="step-info">
+                        <div class="step-name">食指伸出 <span class="step-en">Pointing Up</span></div>
+                        <div class="step-usage">移动选择光标</div>
+                    </div>
+                    <div class="step-state">待测试</div>
+                </div>
+                <div class="step" data-key="pinch">
+                    <div class="step-icon">🤏</div>
+                    <div class="step-info">
+                        <div class="step-name">拇指食指捏合 <span class="step-en">Pinch</span></div>
+                        <div class="step-usage">确认选择模块</div>
+                    </div>
+                    <div class="step-state">待测试</div>
+                </div>
+                <div class="step" data-key="closed_fist">
+                    <div class="step-icon">✊</div>
+                    <div class="step-info">
+                        <div class="step-name">握拳 <span class="step-en">Closed Fist</span></div>
+                        <div class="step-usage">退出模块 / 返回内部</div>
+                    </div>
+                    <div class="step-state">待测试</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-close" class="btn-ghost" disabled>关闭摄像头</button>
+                <button id="btn-skip" class="btn-ghost">跳过测试</button>
+                <button id="btn-enter" class="btn-primary" disabled>手势测试完成，进入礼堂 →</button>
+            </div>
+
+            <p class="privacy-note">🔒 摄像头画面仅在你的浏览器本地处理，不上传服务器、不保存。可随时点击「关闭摄像头」。</p>
         </section>
     </main>
-    <script src="script.js"></script>
+
+    <script type="module" src="gesture-test.js"></script>
 </body>
 </html>

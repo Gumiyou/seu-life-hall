@@ -17,6 +17,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createGestureWidget } from './gesture.js';
 
 /* ---------- 尺寸（m）---------- */
 const D = {
@@ -108,6 +109,11 @@ function init() {
 
     // UI
     document.getElementById('btn-enter-hall').addEventListener('click', enterHall);
+
+    // 手势控制（Phase 4）：张开手掌 -> 进入礼堂内部
+    createGestureWidget({
+        onGesture: (g) => { if (g === 'open_palm') enterHall(); },
+    });
 
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.35;
