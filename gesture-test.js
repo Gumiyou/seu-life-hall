@@ -9,7 +9,10 @@
        （同 origin 已授权，不再弹权限框）
    ===================================================== */
 
-import { GestureController, GESTURES } from './gesture.js';
+import { GestureController, GESTURES, preloadLandmarker } from './gesture.js';
+
+// ★ 页面加载完立刻后台预热模型，用户点按钮时 landmarker 基本已就绪
+preloadLandmarker();
 
 const FLAG = 'seu-gesture-active';
 const STEP_KEYS = ['open_palm', 'pointing_up', 'pinch', 'closed_fist'];

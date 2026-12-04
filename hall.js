@@ -17,7 +17,10 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createGestureWidget, isGestureActive } from './gesture.js';
+import { createGestureWidget, isGestureActive, preloadLandmarker } from './gesture.js';
+
+// ★ 页面加载完立刻后台预热 MediaPipe 模型（让用户点"手势控制"按钮时秒开）
+preloadLandmarker();
 
 /* ---------- 尺寸（m）---------- */
 const D = {

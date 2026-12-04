@@ -65,7 +65,48 @@ export function classifyGesture(lm) {
 
 /* =====================================================
    GestureController —— 摄像头 + 识别循环 + 防误识别
+
+   共享 landmarker 单例 + 预热：
+     · 模块首次 import 就创建静态 PROMISE，开始后台下载模型
+     · 所有 GestureController 实例共享同一个 landmarker
+     · 用户点击"开启摄像头"时 landmarker 早已就绪（首次访问可能需要几秒下载）
+     · 跨页面（hall ↔ interior）切换不再重新下载/初始化
    ===================================================== */
+
+/* 共享单例 */
+let _sharedLandmarker = null;
+let _sharedVision = null;
+let _initPromise = null;
+
+export function preloadLandmarker() {
+    // 页面加载完立刻后台预热，不阻塞 UI
+    if (_initPromise) return _initPromise;
+    _initPromise = (async () => {
+        try {
+            _sharedVision = await FilesetResolver.forVisionTasks(WASM_URL);
+            const makeOptions = (delegate) => ({
+                baseOptions: { modelAssetPath: MODEL_URL, delegate },
+                runningMode: 'VIDEO',
+                numHands: 1,
+                minHandDetectionConfidence: 0.5,
+                minHandPresenceConfidence: 0.5,
+                minTrackingConfidence: 0.5,
+            });
+            try {
+                _sharedLandmarker = await HandLandmarker.createFromOptions(_sharedVision, makeOptions('GPU'));
+            } catch {
+                _sharedLandmarker = await HandLandmarker.createFromOptions(_sharedVision, makeOptions('CPU'));
+            }
+            console.log('[Gesture] landmarker ready');
+        } catch (e) {
+            console.warn('[Gesture] preload failed', e);
+            _initPromise = null;   // 允许重试
+        }
+        return _sharedLandmarker;
+    })();
+    return _initPromise;
+}
+
 export class GestureController {
     constructor(opts = {}) {
         this.stableMs = opts.stableMs ?? 500;       // 稳定阈值
@@ -96,31 +137,36 @@ export class GestureController {
     async init() {
         if (this.landmarker) return;
         this.setStatus('loading');
-        const vision = await FilesetResolver.forVisionTasks(WASM_URL);
-        const makeOptions = (delegate) => ({
-            baseOptions: { modelAssetPath: MODEL_URL, delegate },
-            runningMode: 'VIDEO',
-            numHands: this.numHands,
-            minHandDetectionConfidence: 0.5,
-            minHandPresenceConfidence: 0.5,
-            minTrackingConfidence: 0.5,
-        });
-        try {
-            this.landmarker = await HandLandmarker.createFromOptions(vision, makeOptions('GPU'));
-        } catch (e) {
-            this.landmarker = await HandLandmarker.createFromOptions(vision, makeOptions('CPU'));
-        }
+        // 复用共享单例 —— 已预热则秒回，未预热则后台加载
+        const lm = await preloadLandmarker();
+        this.landmarker = lm;
+        if (!lm) throw new Error('landmarker init failed');
     }
 
-    /* 开启摄像头（仅在用户主动调用后请求权限） */
+    /* 开启摄像头（仅在用户主动调用后请求权限）
+       关键优化：init（模型加载）与 getUserMedia（摄像头权限）并行
+         · 两个任务互相独立，不再串行等待
+         · landmarker 在后台加载的同时，摄像头权限弹框已展示
+         · 预热后 landmarker 已就绪，start() 几乎瞬时完成
+    */
     async start(videoEl) {
         if (this.running) return;
-        if (!this.landmarker) await this.init();
+
+        // 并行：模型加载（若未就绪）+ 摄像头权限请求
+        const tasks = [];
+        if (!this.landmarker) tasks.push(this.init());
+        else tasks.push(Promise.resolve());
+        tasks.push(
+            navigator.mediaDevices.getUserMedia({
+                video: { width: 480, height: 360, facingMode: 'user' },
+                audio: false,
+            })
+        );
+
+        const [, stream] = await Promise.all(tasks);
+
         this.video = videoEl;
-        this.stream = await navigator.mediaDevices.getUserMedia({
-            video: { width: 640, height: 480, facingMode: 'user' },
-            audio: false,
-        });
+        this.stream = stream;
         this.video.srcObject = this.stream;
         await this.video.play();
         this.running = true;
