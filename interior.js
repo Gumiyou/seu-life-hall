@@ -93,6 +93,7 @@ const modulePods = [];      // 模块组引用（用于高亮）
 let activeModule = null;    // 当前激活的模块 index
 let hoveredModule = null;   // 手势光标悬停的模块 index
 let camAnimId = null;       // 镜头动画帧 id
+let INFO_DATA = null;       // 校园信息（fetch JSON 加载）
 
 init();
 animate();
@@ -145,6 +146,9 @@ function init() {
 
     // 手势控制（Phase 4）
     setupGesture();
+
+    // Phase 5 · 异步加载校园信息（后台加载，不阻塞主场景）
+    loadInfoData();
 
     window.addEventListener('resize', onResize);
 
@@ -664,14 +668,16 @@ function showInfoPanel(m) {
     const panel = document.getElementById('module-panel');
     const title = document.getElementById('module-title');
     const en = document.getElementById('module-en');
-    const desc = document.getElementById('module-desc');
+    const cards = document.getElementById('module-cards');
     if (!panel) return;
 
     const hex = '#' + m.color.toString(16).padStart(6, '0');
     panel.style.setProperty('--module-color', hex);
     if (title) title.textContent = m.name;
     if (en) en.textContent = m.en;
-    if (desc) desc.textContent = m.desc;
+
+    // 渲染卡片列表
+    if (cards) renderInfoCards(cards, m.id, hex);
 
     const nameBar = document.getElementById('module-name-bar');
     if (nameBar) {
@@ -686,6 +692,60 @@ function hideInfoPanel() {
     const nameBar = document.getElementById('module-name-bar');
     if (panel) panel.classList.remove('visible');
     if (nameBar) nameBar.classList.remove('visible');
+}
+
+/* =====================================================
+   Phase 5 · 校园信息加载 + 渲染
+   ===================================================== */
+async function loadInfoData() {
+    try {
+        const res = await fetch('./data/campus-info.json', { cache: 'no-cache' });
+        if (res.ok) INFO_DATA = await res.json();
+        else INFO_DATA = null;
+    } catch {
+        INFO_DATA = null;
+    }
+}
+
+function renderInfoCards(container, moduleId, accentHex) {
+    container.innerHTML = '';
+
+    const items = (INFO_DATA && INFO_DATA[moduleId]) || [];
+
+    if (items.length === 0) {
+        container.innerHTML = `<div class="ic-empty">暂无可展示的校园信息。</div>`;
+        return;
+    }
+
+    items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'info-card';
+        const isPending = /待核实/.test(item.description);
+        card.innerHTML = `
+            <div class="ic-head">
+                <div class="ic-title">${escapeHtml(item.title)}</div>
+                ${isPending ? `<span class="ic-pending" title="部分内容待核实">待核实</span>` : ''}
+            </div>
+            <div class="ic-meta">
+                <span class="ic-category">${escapeHtml(item.category || '')}</span>
+                ${item.campus ? `<span class="ic-campus">📍 ${escapeHtml(item.campus)}</span>` : ''}
+            </div>
+            <p class="ic-desc">${escapeHtml(item.description || '')}</p>
+            <div class="ic-source">
+                <span class="ic-type ${item.sourceType === '官方' ? 'official' : 'student'}">${escapeHtml(item.sourceType || '')}</span>
+                <span class="ic-sname">${escapeHtml(item.sourceName || '')}</span>
+                <span class="ic-date">· ${escapeHtml(item.lastVerified || '')}</span>
+            </div>
+            ${item.sourceUrl ? `<a class="ic-link" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:${accentHex}">查看来源 →</a>` : ''}
+        `;
+        container.appendChild(card);
+    });
+}
+
+function escapeHtml(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 /* =====================================================

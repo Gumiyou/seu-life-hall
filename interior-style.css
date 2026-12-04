@@ -105,9 +105,10 @@ html, body {
 
 /* ---------- 信息面板 ---------- */
 .module-panel {
-    position: fixed; right: 28px; bottom: 40px;
+    position: fixed; right: 28px; top: 72px; bottom: 28px;
     z-index: 10;
-    width: 300px;
+    width: 380px;
+    max-height: calc(100vh - 100px);
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
@@ -117,6 +118,7 @@ html, body {
     visibility: hidden;
     transform: translateX(30px);
     transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+    display: flex; flex-direction: column;
 }
 .module-panel.visible {
     opacity: 1;
@@ -124,11 +126,23 @@ html, body {
     transform: translateX(0);
 }
 .mp-accent {
-    height: 5px;
+    height: 5px; flex: 0 0 auto;
     background: var(--module-color);
     box-shadow: 0 0 20px var(--module-color);
 }
-.mp-body { padding: 22px 24px; }
+.mp-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--module-color) transparent;
+    flex: 1 1 auto;
+}
+.mp-body::-webkit-scrollbar { width: 6px; }
+.mp-body::-webkit-scrollbar-thumb {
+    background: var(--module-color); border-radius: 3px;
+}
+.mp-body::-webkit-scrollbar-track { background: transparent; }
+
 .mp-en {
     font-family: var(--font-mono);
     font-size: 11px; letter-spacing: 2px;
@@ -137,18 +151,93 @@ html, body {
     margin-bottom: 6px;
 }
 .mp-title {
-    font-size: 24px; font-weight: 700; letter-spacing: 2px;
+    font-size: 22px; font-weight: 700; letter-spacing: 2px;
     color: var(--text-white);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
-.mp-desc {
-    font-size: 13px; line-height: 1.7;
+
+/* ---------- Phase 5 · 信息卡片 ---------- */
+.mp-cards {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 18px;
+}
+.ic-empty {
+    padding: 20px; text-align: center;
+    font-size: 13px; color: var(--text-dim);
+    border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 10px;
+}
+.info-card {
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--module-color);
+    border-radius: 10px;
+    transition: background 0.25s, border-color 0.25s;
+}
+.info-card:hover {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+.ic-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    margin-bottom: 6px;
+}
+.ic-title {
+    font-size: 14px; font-weight: 600; color: var(--text-white);
+    line-height: 1.4;
+}
+.ic-pending {
+    font-size: 10px; padding: 2px 6px;
+    background: rgba(255, 165, 0, 0.18); color: #ffb060;
+    border: 1px solid rgba(255, 165, 0, 0.35);
+    border-radius: 4px; flex: 0 0 auto;
+}
+.ic-meta {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 11px; color: var(--text-dim);
+    margin-bottom: 8px;
+}
+.ic-category {
+    padding: 2px 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
     color: var(--text-soft);
-    margin-bottom: 20px;
 }
+.ic-campus { white-space: nowrap; }
+.ic-desc {
+    font-size: 12.5px; line-height: 1.65; color: var(--text-soft);
+    margin-bottom: 10px;
+}
+.ic-source {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-dim);
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.08);
+    margin-bottom: 8px;
+}
+.ic-type {
+    padding: 1px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: 1px;
+}
+.ic-type.official {
+    background: rgba(42, 180, 110, 0.16); color: #5cd090;
+    border: 1px solid rgba(42, 180, 110, 0.35);
+}
+.ic-type.student {
+    background: rgba(120, 150, 220, 0.16); color: #8fb0f0;
+    border: 1px solid rgba(120, 150, 220, 0.35);
+}
+.ic-sname { color: var(--text-soft); }
+.ic-link {
+    display: inline-block;
+    font-size: 12px; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s;
+}
+.ic-link:hover { opacity: 0.8; text-decoration: underline; }
+
 .mp-back {
     width: 100%;
-    padding: 12px 0;
+    padding: 11px 0;
     background: linear-gradient(135deg, #1a3a7a 0%, #2754a8 100%);
     color: var(--text-white);
     border: 1px solid rgba(230, 192, 106, 0.4);

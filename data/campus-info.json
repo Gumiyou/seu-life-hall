@@ -1,0 +1,177 @@
+{
+  "academic": [
+    {
+      "id": "aca-001",
+      "title": "学生选课系统 / 全校课表查询",
+      "category": "选课",
+      "campus": "全校区",
+      "description": "东南大学教务处学生选课系统（预选/正选/补退选）与全校课表查询入口。每学期开学前教务处会发布选课通知与选课指南，含选课时间、学分要求、预选与正选规则等。系统入口见教务处官网办事平台。",
+      "sourceName": "东南大学教务处",
+      "sourceType": "官方",
+      "sourceUrl": "https://jwc.seu.edu.cn/",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "aca-002",
+      "title": "期末考试安排 / 成绩查询",
+      "category": "考试与成绩",
+      "campus": "全校区",
+      "description": "每学期末教务处会发布当学期期末考试安排通知（考场、时间、监考），成绩在考试结束后通过教务综合管理系统开放查询。近期可关注「关于查询2026-2027学年秋季学期期末考试安排的通知」。",
+      "sourceName": "东南大学教务处",
+      "sourceType": "官方",
+      "sourceUrl": "https://jwc.seu.edu.cn/main.htm",
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "aca-003",
+      "title": "全国大学英语四、六级考试（CET-4/6）",
+      "category": "考试",
+      "campus": "全校区",
+      "description": "教务处组织 CET 笔试和口试报名与考务工作。2026 年下半年考试报名时间、考场安排等以当次通知为准，近期可关注「关于做好2026年下半年全国大学英语四、六级考试工作的通知」。",
+      "sourceName": "东南大学教务处",
+      "sourceType": "官方",
+      "sourceUrl": "https://jwc.seu.edu.cn/main.htm",
+      "lastVerified": "2026-12-01"
+    }
+  ],
+  "admin": [
+    {
+      "id": "adm-001",
+      "title": "本科生国家助学金 / 教育基金会奖助金",
+      "category": "奖助学金",
+      "campus": "九龙湖 / 四牌楼 / 丁家桥 / 无锡",
+      "description": "本科生国家助学金、教育基金会奖助学金每学年按流程评审一次，含评审工作流程、申请条件与公示环节。学生处（学工部）负责组织。",
+      "sourceName": "东南大学学生处",
+      "sourceType": "官方",
+      "sourceUrl": "https://xsc.seu.edu.cn/main.htm",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "adm-002",
+      "title": "困难补助 / 助学贷款 / 勤工俭学",
+      "category": "学生事务",
+      "campus": "全校区",
+      "description": "学生处制定了本科生奖学金、助学金、学费减免、助学贷款、勤工俭学的申请与管理规定。包含国家开发银行生源地贷款、学费补偿、勤工助学岗位招聘等。",
+      "sourceName": "东南大学学生处",
+      "sourceType": "官方",
+      "sourceUrl": "https://xsc.seu.edu.cn/31334/list.htm",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "adm-003",
+      "title": "学生处（学工部）联系方式",
+      "category": "证明办理",
+      "campus": "九龙湖",
+      "description": "学生处（学工部）办公室：025-52090279；辅导员发展中心：025-52090280；本科生思想政治工作办公室：025-52090269；本科生管理工作办公室：025-52090274 / 025-52090275；邮箱：jyban@seu.edu.cn。办理在读证明、成绩单、毕业相关手续等先电话咨询。",
+      "sourceName": "东南大学学生处",
+      "sourceType": "官方",
+      "sourceUrl": "https://xsc.seu.edu.cn/mainm.htm",
+      "lastVerified": "2026-12-04"
+    }
+  ],
+  "resource": [
+    {
+      "id": "res-001",
+      "title": "三校区图书馆开放时间",
+      "category": "图书馆",
+      "campus": "九龙湖 / 四牌楼 / 丁家桥",
+      "description": "图书馆主要阅览室开放时间 8:00-22:00（李文正图书馆、四牌楼校区图书馆、丁家桥校区图书馆）。各馆工业技术阅览区、综合图书阅览区、研修单间开放时间详见图书馆官网。放假期间数字资源及线上服务全时开放。",
+      "sourceName": "东南大学图书馆",
+      "sourceType": "官方",
+      "sourceUrl": "https://wx.seu.edu.cn/kfsj_54736/list.htm",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "res-002",
+      "title": "校园信息门户 i.seu.edu.cn（统一身份认证单点登录）",
+      "category": "信息门户",
+      "campus": "全校区",
+      "description": "校园信息门户 i.seu.edu.cn 提供统一身份认证单点登录，接入教务、财务、图书、邮件、宿舍报修、校园卡等多数业务系统；集成各系统待办消息，可一站式办理。",
+      "sourceName": "东南大学网络与信息中心",
+      "sourceType": "官方",
+      "sourceUrl": "https://nic.seu.edu.cn/fwzn/xxxtjs/xxfwmh.htm",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "res-003",
+      "title": "数智东南 App / 东大云盘 / 正版软件",
+      "category": "软件与云服务",
+      "campus": "全校区",
+      "description": "网络与信息中心为师生提供数智东南 App（一站式移动服务入口）、东大云盘（个人与团队文件存储）、正版软件（Windows / Office / 专业软件正版授权，校园网内下载安装）以及 ChatSEU 校内大模型。",
+      "sourceName": "东南大学网络与信息中心",
+      "sourceType": "官方",
+      "sourceUrl": "https://nic.seu.edu.cn/index.htm#serviceTag",
+      "lastVerified": "2026-12-04"
+    }
+  ],
+  "life": [
+    {
+      "id": "life-001",
+      "title": "校园卡充值（东大财务 / 东大信息化 / 数智东南）",
+      "category": "校园卡",
+      "campus": "全校区",
+      "description": "校园卡充值方式：①「东大财务」微信公众号 → 业务办理 → 一卡通充值；②「东大信息化」微信公众号 → 校园卡应用；③数智东南 App → 工作台 → 校园卡。临时人员仅可通过东大财务公众号充值。服务台电话 025-83790808。",
+      "sourceName": "东南大学网络与信息中心",
+      "sourceType": "官方",
+      "sourceUrl": "https://nic.seu.edu.cn/fwzn/xyksy.htm",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "life-002",
+      "title": "校园卡补卡 / 自助补卡机位置",
+      "category": "校园卡",
+      "campus": "九龙湖 / 四牌楼 / 丁家桥",
+      "description": "校园卡遗失或损坏请携带本人身份证前往校内自助补卡机办理新卡。各校区自助补卡机位置见网络与信息中心校园卡使用指南；九龙湖校区网络与信息中心服务窗口地点自 2026 年 8 月已变更，详见通知。",
+      "sourceName": "东南大学网络与信息中心",
+      "sourceType": "官方",
+      "sourceUrl": "https://nic.seu.edu.cn/info/1011/2145.htm",
+      "lastVerified": "2026-08-21"
+    },
+    {
+      "id": "life-003",
+      "title": "校园网 SEU-WLAN / VPN / 宿舍无线网络",
+      "category": "校园网",
+      "campus": "全校区",
+      "description": "宿舍区无线网络 SSID 为 SEU-WLAN，打开浏览器访问任一校外 http 网页（如 http://www.edu.cn）会自动弹出统一身份认证登录页面。校外访问校内资源请使用网络与信息中心提供的 VPN 服务；报修可通过 i.seu.edu.cn「报修咨询服务」或「东大信息化」微信公众号。",
+      "sourceName": "东南大学网络与信息中心",
+      "sourceType": "官方",
+      "sourceUrl": "https://nic.seu.edu.cn/",
+      "lastVerified": "2026-12-04"
+    }
+  ],
+  "develop": [
+    {
+      "id": "dev-001",
+      "title": "东南大学就业信息网（宣讲 / 双选会 / 签约）",
+      "category": "就业",
+      "campus": "全校区",
+      "description": "就业信息网 seu.91job.org.cn 发布全校招聘宣讲、组团招聘、双选会信息，支持线上签约/解约/生源信息上报。就业指导中心地址：九龙湖校区大学生活动中心321办公室；四牌楼校区微波楼403办公室；邮箱 jyban@seu.edu.cn。",
+      "sourceName": "东南大学就业信息网",
+      "sourceType": "官方",
+      "sourceUrl": "http://seu.91job.org.cn/",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "dev-002",
+      "title": "国际交流（学生海外交流项目）",
+      "category": "国际交流",
+      "campus": "全校区",
+      "description": "东南大学与全球多所高校建立学生交换、暑期学校、联合培养项目。国际交流处负责项目宣传、报名与签证指导，学生可通过 i.seu.edu.cn 统一身份认证查看可申请项目。【待核实：具体项目列表与申请截止日期以当年通知为准】",
+      "sourceName": "东南大学国际交流处",
+      "sourceType": "官方",
+      "sourceUrl": "https://www.seu.edu.cn/",
+      "lastVerified": "2026-12-04"
+    },
+    {
+      "id": "dev-003",
+      "title": "科研竞赛（学生竞赛通知与报名）",
+      "category": "科研竞赛",
+      "campus": "全校区",
+      "description": "东南大学组织「互联网+」大学生创新创业大赛、全国大学生数学建模竞赛、全国大学生电子设计竞赛、挑战杯等学科竞赛，由教务处与学生处联合发布通知，报名入口见教务处办事平台。【待核实：具体竞赛时间表以当年通知为准】",
+      "sourceName": "东南大学教务处 / 学生处",
+      "sourceType": "官方",
+      "sourceUrl": "https://jwc.seu.edu.cn/",
+      "lastVerified": "2026-12-04"
+    }
+  ]
+}
