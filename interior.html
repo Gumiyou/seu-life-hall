@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEU Life Hall · 礼堂内部</title>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="interior-style.css" />
+</head>
+<body>
+    <!-- 3D 渲染画布 -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- 顶部标题栏 -->
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-dot"></span>
+            <span class="logo-text">SEU · LIFE · HALL</span>
+        </div>
+        <div class="nav-links">
+            <button id="btn-back-exterior" class="nav-link">← 返回外观</button>
+            <span class="nav-pill">Phase 3 · 礼堂内部（数字展览空间）</span>
+        </div>
+    </header>
+
+    <!-- 当前模块名称条（点击模块后显示） -->
+    <div id="module-name-bar" class="module-name-bar">
+        <span class="mnb-dot"></span>
+        <span class="mnb-text">模块名称</span>
+    </div>
+
+    <!-- 信息面板 -->
+    <div id="module-panel" class="module-panel">
+        <div class="mp-accent"></div>
+        <div class="mp-body">
+            <div class="mp-en" id="module-en">Module</div>
+            <div class="mp-title" id="module-title">模块名称</div>
+            <p class="mp-desc" id="module-desc">模块描述</p>
+            <button id="btn-back-hall" class="mp-back">← 返回礼堂</button>
+        </div>
+    </div>
+
+    <!-- 底部提示 -->
+    <div class="hint-bottom">
+        <div class="hb-icon">🖱️</div>
+        <div class="hb-text">点击发光的模块查看信息 · 鼠标拖动旋转 / 滚轮缩放</div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div id="loading-mask">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">加载礼堂内部场景…</div>
+        </div>
+    </div>
+
+    <script type="module" src="interior.js"></script>
+</body>
+</html>

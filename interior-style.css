@@ -1,0 +1,214 @@
+/* =====================================================
+   SEU Life Hall · interior-style.css
+   礼堂内部 3D 场景 UI
+   ===================================================== */
+
+:root {
+    --bg-deep:        #030a1a;
+    --accent-gold:    #e6c06a;
+    --accent-gold-dim: rgba(230, 192, 106, 0.35);
+    --text-white:     #f4f6fb;
+    --text-soft:      #b7c2d9;
+    --text-dim:       #6e7b99;
+    --card-bg:        rgba(10, 26, 64, 0.78);
+    --card-border:    rgba(230, 192, 106, 0.25);
+    --module-color:   #3b82f6;
+    --font-mono:      "JetBrains Mono", "Consolas", monospace;
+    --font-sans:      "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    z-index: 0;
+}
+
+/* ---------- 顶部栏 ---------- */
+.top-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    background: linear-gradient(180deg, rgba(3,10,26,0.8) 0%, rgba(3,10,26,0) 100%);
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 12px var(--accent-gold);
+}
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: 13px; letter-spacing: 3px;
+    color: var(--accent-gold);
+}
+.nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-link {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 2px;
+    color: var(--accent-gold);
+    background: transparent;
+    border: 1px solid var(--accent-gold-dim);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.nav-link:hover { background: rgba(230, 192, 106, 0.15); }
+.nav-pill {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-dim);
+}
+
+/* ---------- 模块名称条 ---------- */
+.module-name-bar {
+    position: fixed; top: 72px; left: 50%;
+    transform: translate(-50%, -20px);
+    z-index: 9;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 26px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--module-color);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+.module-name-bar.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+.mnb-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--module-color);
+    box-shadow: 0 0 14px var(--module-color);
+}
+.mnb-text {
+    font-size: 16px; font-weight: 600; letter-spacing: 2px;
+    color: var(--text-white);
+}
+
+/* ---------- 信息面板 ---------- */
+.module-panel {
+    position: fixed; right: 28px; bottom: 40px;
+    z-index: 10;
+    width: 300px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+.module-panel.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+.mp-accent {
+    height: 5px;
+    background: var(--module-color);
+    box-shadow: 0 0 20px var(--module-color);
+}
+.mp-body { padding: 22px 24px; }
+.mp-en {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--module-color);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.mp-title {
+    font-size: 24px; font-weight: 700; letter-spacing: 2px;
+    color: var(--text-white);
+    margin-bottom: 12px;
+}
+.mp-desc {
+    font-size: 13px; line-height: 1.7;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+}
+.mp-back {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(135deg, #1a3a7a 0%, #2754a8 100%);
+    color: var(--text-white);
+    border: 1px solid rgba(230, 192, 106, 0.4);
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 14px; font-weight: 600; letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+.mp-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(30, 80, 180, 0.6);
+}
+
+/* ---------- 底部提示 ---------- */
+.hint-bottom {
+    position: fixed; left: 28px; bottom: 28px;
+    z-index: 8;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 18px;
+    background: rgba(3, 10, 26, 0.72);
+    border: 1px solid rgba(230, 192, 106, 0.14);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+    font-size: 12px; color: var(--text-dim);
+}
+.hb-icon { font-size: 18px; }
+
+/* ---------- 加载遮罩 ---------- */
+#loading-mask {
+    position: fixed; inset: 0;
+    z-index: 100;
+    background: radial-gradient(ellipse at center, #050f28 0%, #020816 100%);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loading-mask.hidden { opacity: 0; visibility: hidden; }
+.loader { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.loader-ring {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(230, 192, 106, 0.2);
+    border-top-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 3px;
+    color: var(--accent-gold);
+}
+
+/* 页面淡出过渡 */
+.page-fade-out { animation: fadeOut 0.4s forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+    .top-bar { padding: 14px 20px; }
+    .nav-pill { display: none; }
+    .module-panel { width: 260px; right: 16px; }
+    .hint-bottom { display: none; }
+}

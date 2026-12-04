@@ -107,10 +107,7 @@ function init() {
     setupLights(scene);
 
     // UI
-    document.getElementById('btn-enter-hall').addEventListener('click', () => {
-        document.body.classList.add('page-fade-out');
-        setTimeout(() => window.location.href = 'gesture-test.html', 400);
-    });
+    document.getElementById('btn-enter-hall').addEventListener('click', enterHall);
 
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.35;
@@ -732,4 +729,35 @@ function animate() {
     requestAnimationFrame(animate);
     controls.update();
     renderer.render(scene, camera);
+}
+
+/* ---------- 进入礼堂：镜头平滑推进 -> 跳转内部 ---------- */
+let enterAnimId = null;
+function enterHall() {
+    controls.autoRotate = false;
+    controls.enabled = false;
+
+    const startPos = camera.position.clone();
+    const startTarget = controls.target.clone();
+    // 门位于正面前方（Z 约 -9.5），推进至门口
+    const endPos = new THREE.Vector3(0, 9, 3);
+    const endTarget = new THREE.Vector3(0, 9, -9);
+    const duration = 1300;
+    const t0 = performance.now();
+
+    function step(now) {
+        let t = (now - t0) / duration;
+        if (t >= 1) t = 1;
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        camera.position.lerpVectors(startPos, endPos, e);
+        controls.target.lerpVectors(startTarget, endTarget, e);
+        controls.update();
+        if (t < 1) {
+            enterAnimId = requestAnimationFrame(step);
+        } else {
+            document.body.classList.add('page-fade-out');
+            setTimeout(() => window.location.href = 'interior.html', 380);
+        }
+    }
+    enterAnimId = requestAnimationFrame(step);
 }
